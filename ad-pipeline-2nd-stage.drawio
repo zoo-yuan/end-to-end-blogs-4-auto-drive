@@ -1,0 +1,146 @@
+<mxfile host="app.diagrams.net" agent="claude">
+  <diagram name="AD Pipeline 2-Stage E2E" id="ad-pipeline-e2e">
+    <mxGraphModel dx="1437" dy="940" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="user" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=2;" value="User&lt;br&gt;&lt;font style=&quot;font-size: 10px; color: #666;&quot;&gt;start, end&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="140" x="80" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="routine" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#e65100;strokeWidth=2;" value="&lt;b&gt;Routine&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="140" x="280" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sensor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#6a1b9a;strokeWidth=2;" value="&lt;b&gt;Sensor Data&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px; color: #666;&quot;&gt;camera / lidar&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="160" x="360" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="loc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1565c0;strokeWidth=2;" value="&lt;b&gt;Localization&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px; color: #666;&quot;&gt;(loc map)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="160" x="80" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="perception" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1565c0;strokeWidth=2;" value="&lt;b&gt;Perception&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="160" x="360" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="prediction" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1565c0;strokeWidth=2;" value="&lt;b&gt;Prediction&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px; color: #666;&quot;&gt;(hdmap)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="160" x="580" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="planning" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1565c0;strokeWidth=2;" value="&lt;b&gt;Planning&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="160" x="800" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="control" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1565c0;strokeWidth=2;" value="&lt;b&gt;Control&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="160" x="1280" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="planner" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#2e7d32;strokeWidth=2;" value="&lt;b&gt;Planner Model&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px; color: #666;&quot;&gt;E2E Planner (learned)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="160" x="360" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="safety_guard" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#f57c00;strokeWidth=2;" value="&lt;b&gt;Safety Guard&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px; color: #666;&quot;&gt;Selector + dyn computer&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="1000" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;" value="&lt;b&gt;Notes&lt;/b&gt;&lt;br&gt;&lt;br&gt;1. Future enhancement: add an emergency planner as an even more conservative fallback (e.g., emergency stop / safe stop).&lt;br&gt;2. Planner Model is trained with GT supervision from expert trajectories or outputs of the traditional planner.&lt;br&gt;   Offline training loop is omitted in this diagram." vertex="1">
+          <mxGeometry height="100" width="1340" x="80" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="e_user_routine" edge="1" parent="1" source="user" style="endArrow=classic;html=1;rounded=0;strokeColor=#444444;" target="routine">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_routine_planning" edge="1" parent="1" source="routine" style="endArrow=classic;html=1;rounded=0;strokeColor=#e65100;strokeWidth=2;fontSize=11;fontColor=#e65100;labelBackgroundColor=#fafafa;" target="planning" value="nav route">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="880" y="105" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_routine_planner" edge="1" parent="1" source="routine" style="endArrow=classic;html=1;rounded=0;strokeColor=#e65100;strokeWidth=2;fontSize=11;fontColor=#e65100;labelBackgroundColor=#fafafa;" target="planner" value="nav route">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="420" y="180" />
+              <mxPoint x="300" y="180" />
+              <mxPoint x="300" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_sensor_perception" edge="1" parent="1" source="sensor" style="endArrow=classic;html=1;rounded=0;strokeColor=#6a1b9a;strokeWidth=2;fontSize=11;fontColor=#6a1b9a;labelBackgroundColor=#fafafa;" target="perception" value="sensor data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_perception_prediction" edge="1" parent="1" source="perception" style="endArrow=classic;html=1;rounded=0;strokeColor=#444444;strokeWidth=2;fontSize=11;fontColor=#666666;labelBackgroundColor=#fafafa;" target="prediction" value="obj">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_prediction_planning" edge="1" parent="1" source="prediction" style="endArrow=classic;html=1;rounded=0;strokeColor=#444444;strokeWidth=2;fontSize=11;fontColor=#666666;labelBackgroundColor=#fafafa;" target="planning" value="agents&#39; trajs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_perception_planner" edge="1" parent="1" source="perception" style="endArrow=classic;html=1;rounded=0;strokeColor=#444444;strokeWidth=2;fontSize=11;fontColor=#666666;labelBackgroundColor=#fafafa;" target="planner" value="perception">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="410" />
+              <mxPoint x="400" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_planner_safety" edge="1" parent="1" source="planner" style="endArrow=classic;html=1;rounded=0;strokeColor=#2e7d32;strokeWidth=2;fontSize=11;fontColor=#2e7d32;labelBackgroundColor=#fafafa;" target="safety_guard" value="ego e2e traj">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_planning_safety" edge="1" parent="1" source="planning" style="endArrow=classic;html=1;rounded=0;strokeColor=#444444;strokeWidth=2;fontSize=11;fontColor=#666666;labelBackgroundColor=#fafafa;" target="safety_guard" value="ego safe traj">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="970" y="360" />
+              <mxPoint x="970" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_safety_control" edge="1" parent="1" source="safety_guard" style="endArrow=classic;html=1;rounded=0;strokeColor=#444444;strokeWidth=2;fontSize=11;fontColor=#666666;labelBackgroundColor=#fafafa;" target="control" value="ego traj + dyn">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1240" y="520" />
+              <mxPoint x="1240" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_loc_perception" edge="1" parent="1" source="loc" style="endArrow=classic;html=1;rounded=0;strokeColor=#1565c0;strokeWidth=1.5;dashed=1;fontSize=11;fontColor=#1565c0;labelBackgroundColor=#fafafa;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" target="perception" value="pose">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="440" />
+              <mxPoint x="440" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_loc_prediction" edge="1" parent="1" source="loc" style="endArrow=classic;html=1;rounded=0;strokeColor=#1565c0;strokeWidth=1.5;dashed=1;fontSize=11;fontColor=#1565c0;labelBackgroundColor=#fafafa;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" target="prediction" value="pose">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="440" />
+              <mxPoint x="660" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_loc_planning" edge="1" parent="1" source="loc" style="endArrow=classic;html=1;rounded=0;strokeColor=#1565c0;strokeWidth=1.5;dashed=1;fontSize=11;fontColor=#1565c0;labelBackgroundColor=#fafafa;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" target="planning" value="pose">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="440" />
+              <mxPoint x="880" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_loc_planner" edge="1" parent="1" source="loc" style="endArrow=classic;html=1;rounded=0;strokeColor=#1565c0;strokeWidth=1.5;dashed=1;fontSize=11;fontColor=#1565c0;labelBackgroundColor=#fafafa;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="planner" value="pose">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="440" />
+              <mxPoint x="440" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_loc_safety" edge="1" parent="1" source="loc" style="endArrow=classic;html=1;rounded=0;strokeColor=#1565c0;strokeWidth=1.5;dashed=1;fontSize=11;fontColor=#1565c0;labelBackgroundColor=#fafafa;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="safety_guard" value="pose">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="440" />
+              <mxPoint x="1100" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_loc_control" edge="1" parent="1" source="loc" style="endArrow=classic;html=1;rounded=0;strokeColor=#1565c0;strokeWidth=1.5;dashed=1;fontSize=11;fontColor=#1565c0;labelBackgroundColor=#fafafa;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" target="control" value="pose">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="440" />
+              <mxPoint x="1360" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
