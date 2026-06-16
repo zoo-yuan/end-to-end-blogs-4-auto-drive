@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 800" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#444"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#e65100"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1565c0"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6a1b9a"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2e7d32"/>
+    </marker>
+  </defs>
+
+  <rect width="1500" height="800" fill="#fafafa"/>
+
+  <text x="750" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="#222">Autonomous Driving Pipeline (with 2-Stage E2E)</text>
+
+  <!-- User input -->
+  <rect x="80" y="80" width="140" height="50" rx="8" fill="#fff" stroke="#666" stroke-width="2"/>
+  <text x="150" y="103" text-anchor="middle" font-size="14" fill="#222">User</text>
+  <text x="150" y="120" text-anchor="middle" font-size="11" fill="#666">start, end</text>
+
+  <line x1="220" y1="105" x2="280" y2="105" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Routine module -->
+  <rect x="280" y="80" width="140" height="50" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+  <text x="350" y="113" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Routine</text>
+
+  <!-- nav route: Routine -> Planning -->
+  <path d="M 420 105 L 880 105 L 880 320" fill="none" stroke="#e65100" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <text x="640" y="98" font-size="12" fill="#e65100">nav route</text>
+
+  <!-- nav route: Routine -> Planner Model (branch) -->
+  <path d="M 420 105 L 420 180 L 300 180 L 300 520 L 360 520" fill="none" stroke="#e65100" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <text x="245" y="173" font-size="12" fill="#e65100">nav route</text>
+
+  <!-- Sensor Data node -->
+  <rect x="360" y="200" width="160" height="60" rx="10" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+  <text x="440" y="225" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Sensor Data</text>
+  <text x="440" y="245" text-anchor="middle" font-size="11" fill="#666">camera / lidar</text>
+
+  <!-- Arrow: Sensor Data -> Perception -->
+  <line x1="440" y1="260" x2="440" y2="320" stroke="#6a1b9a" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <text x="455" y="295" font-size="11" fill="#6a1b9a">sensor data</text>
+
+  <!-- Main pipeline modules -->
+  <rect x="80" y="320" width="160" height="80" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="160" y="355" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Localization</text>
+  <text x="160" y="375" text-anchor="middle" font-size="11" fill="#666">(loc map)</text>
+
+  <rect x="360" y="320" width="160" height="80" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="440" y="365" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Perception</text>
+
+  <rect x="580" y="320" width="160" height="80" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="660" y="355" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Prediction</text>
+  <text x="660" y="375" text-anchor="middle" font-size="11" fill="#666">(hdmap)</text>
+
+  <rect x="800" y="320" width="160" height="80" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="880" y="365" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Planning</text>
+
+  <rect x="1280" y="320" width="160" height="80" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="1360" y="365" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Control</text>
+
+  <!-- Main pipeline arrows -->
+  <line x1="520" y1="360" x2="580" y2="360" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="550" y="352" text-anchor="middle" font-size="11" fill="#666">obj</text>
+
+  <line x1="740" y1="360" x2="800" y2="360" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="770" y="352" text-anchor="middle" font-size="11" fill="#666">agents' trajs</text>
+
+  <!-- E2E row: Planner Model + Safety Guard -->
+  <rect x="360" y="480" width="160" height="80" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="440" y="510" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Planner Model</text>
+  <text x="440" y="530" text-anchor="middle" font-size="11" fill="#666">E2E Planner (learned)</text>
+
+  <rect x="1000" y="480" width="200" height="80" rx="10" fill="#fff8e1" stroke="#f57c00" stroke-width="2"/>
+  <text x="1100" y="510" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Safety Guard</text>
+  <text x="1100" y="530" text-anchor="middle" font-size="11" fill="#666">Selector + dyn computer</text>
+
+  <!-- Perception -> Planner Model (offset left to avoid overlap with pose prong) -->
+  <path d="M 440 410 L 400 410 L 400 480" fill="none" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="365" y="403" font-size="11" fill="#666">perception</text>
+
+  <!-- Planner Model -> Safety Guard (ego e2e traj, green) -->
+  <line x1="520" y1="520" x2="1000" y2="520" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="760" y="512" text-anchor="middle" font-size="11" fill="#2e7d32">ego e2e traj</text>
+
+  <!-- Planning -> Safety Guard (ego safe traj) -->
+  <path d="M 960 360 L 970 360 L 970 520 L 1000 520" fill="none" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="978" y="445" font-size="11" fill="#666">ego safe traj</text>
+
+  <!-- Safety Guard -> Control (ego traj + dyn) -->
+  <path d="M 1200 520 L 1240 520 L 1240 360 L 1280 360" fill="none" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1245" y="345" font-size="11" fill="#666">ego traj + dyn</text>
+
+  <!-- Pose bus: from Loc, branches to Perception / Prediction / Planning / Planner Model / Safety Guard / Control -->
+  <path d="M 160 400 L 160 440 L 1360 440" fill="none" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="440" y1="440" x2="440" y2="400" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-blue)"/>
+  <line x1="660" y1="440" x2="660" y2="400" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-blue)"/>
+  <line x1="880" y1="440" x2="880" y2="400" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-blue)"/>
+  <line x1="440" y1="440" x2="440" y2="480" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-blue)"/>
+  <line x1="1100" y1="440" x2="1100" y2="480" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-blue)"/>
+  <line x1="1360" y1="440" x2="1360" y2="400" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-blue)"/>
+  <text x="700" y="432" text-anchor="middle" font-size="11" fill="#1565c0">pose</text>
+
+  <!-- Notes -->
+  <rect x="80" y="600" width="1340" height="100" rx="8" fill="#f5f5f5" stroke="#999" stroke-width="1.5"/>
+  <text x="100" y="625" font-size="13" font-weight="bold" fill="#222">Notes</text>
+  <text x="100" y="650" font-size="12" fill="#444">1. Future enhancement: add an emergency planner as an even more conservative fallback (e.g., emergency stop / safe stop).</text>
+  <text x="100" y="670" font-size="12" fill="#444">2. Planner Model is trained with GT supervision from expert trajectories or outputs of the traditional planner.</text>
+  <text x="100" y="690" font-size="12" fill="#444">    Offline training loop is omitted in this diagram.</text>
+
+  <!-- Legend -->
+  <g transform="translate(80, 740)">
+    <line x1="0" y1="0" x2="40" y2="0" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="50" y="5" font-size="12" fill="#222">main pipeline</text>
+
+    <line x1="180" y1="0" x2="220" y2="0" stroke="#e65100" stroke-width="2" marker-end="url(#arrow-orange)"/>
+    <text x="230" y="5" font-size="12" fill="#222">nav route</text>
+
+    <line x1="330" y1="0" x2="370" y2="0" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-blue)"/>
+    <text x="380" y="5" font-size="12" fill="#222">pose</text>
+
+    <line x1="450" y1="0" x2="490" y2="0" stroke="#6a1b9a" stroke-width="2" marker-end="url(#arrow-purple)"/>
+    <text x="500" y="5" font-size="12" fill="#222">sensor data</text>
+
+    <line x1="610" y1="0" x2="650" y2="0" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrow-green)"/>
+    <text x="660" y="5" font-size="12" fill="#222">ego e2e traj</text>
+  </g>
+</svg>
