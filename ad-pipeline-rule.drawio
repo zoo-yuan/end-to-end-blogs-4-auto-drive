@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-06-12T00:00:00.000Z" agent="claude" version="24.0.0" type="device">
+  <diagram name="AD Pipeline (Rule-based)" id="ad-pipeline-rule">
+    <mxGraphModel dx="1400" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ====== Nodes ====== -->
+        <mxCell id="user" value="User&lt;br&gt;&lt;font style=&quot;font-size: 10px; color: #666;&quot;&gt;start, end&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="90" width="140" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="routine" value="&lt;b&gt;Routine&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#e65100;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="320" y="90" width="140" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sensor" value="&lt;b&gt;Sensor Data&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px; color: #666;&quot;&gt;camera / lidar&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#6a1b9a;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="290" y="200" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="loc" value="&lt;b&gt;Localization&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px; color: #666;&quot;&gt;(loc map)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1565c0;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="350" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="perception" value="&lt;b&gt;Perception&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1565c0;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="290" y="350" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="prediction" value="&lt;b&gt;Prediction&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px; color: #666;&quot;&gt;(hdmap)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1565c0;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="520" y="350" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="planning" value="&lt;b&gt;Planning&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1565c0;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="750" y="350" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="control" value="&lt;b&gt;Control&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1565c0;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="980" y="350" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ====== Edges ====== -->
+        <!-- User -> Routine -->
+        <mxCell id="e_user_routine" edge="1" parent="1" source="user" style="endArrow=classic;html=1;rounded=0;strokeColor=#444444;" target="routine">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Routine -> Planning (nav route) -->
+        <mxCell id="e_routine_planning" edge="1" parent="1" source="routine" style="endArrow=classic;html=1;rounded=0;strokeColor=#e65100;strokeWidth=2;fontSize=11;fontColor=#e65100;labelBackgroundColor=#fafafa;" target="planning" value="nav route">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="115" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Sensor Data -> Perception (sensor data) -->
+        <mxCell id="e_sensor_perception" edge="1" parent="1" source="sensor" style="endArrow=classic;html=1;rounded=0;strokeColor=#6a1b9a;strokeWidth=2;fontSize=11;fontColor=#6a1b9a;labelBackgroundColor=#fafafa;" target="perception" value="sensor data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Perception -> Prediction (obj) -->
+        <mxCell id="e_perception_prediction" edge="1" parent="1" source="perception" style="endArrow=classic;html=1;rounded=0;strokeColor=#444444;strokeWidth=2;fontSize=11;fontColor=#666666;labelBackgroundColor=#fafafa;" target="prediction" value="obj">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Prediction -> Planning (agents' trajs) -->
+        <mxCell id="e_prediction_planning" edge="1" parent="1" source="prediction" style="endArrow=classic;html=1;rounded=0;strokeColor=#444444;strokeWidth=2;fontSize=11;fontColor=#666666;labelBackgroundColor=#fafafa;" target="planning" value="agents&#39; trajs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Planning -> Control (ego traj + dyn) -->
+        <mxCell id="e_planning_control" edge="1" parent="1" source="planning" style="endArrow=classic;html=1;rounded=0;strokeColor=#444444;strokeWidth=2;fontSize=11;fontColor=#666666;labelBackgroundColor=#fafafa;" target="control" value="ego traj + dyn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Pose bus: 4 prongs from Loc -->
+        <mxCell id="e_loc_perception" edge="1" parent="1" source="loc" style="endArrow=classic;html=1;rounded=0;strokeColor=#1565c0;strokeWidth=1.5;dashed=1;fontSize=11;fontColor=#1565c0;labelBackgroundColor=#fafafa;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" target="perception" value="pose">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="510" />
+              <mxPoint x="370" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_loc_prediction" edge="1" parent="1" source="loc" style="endArrow=classic;html=1;rounded=0;strokeColor=#1565c0;strokeWidth=1.5;dashed=1;fontSize=11;fontColor=#1565c0;labelBackgroundColor=#fafafa;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" target="prediction" value="pose">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="510" />
+              <mxPoint x="600" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_loc_planning" edge="1" parent="1" source="loc" style="endArrow=classic;html=1;rounded=0;strokeColor=#1565c0;strokeWidth=1.5;dashed=1;fontSize=11;fontColor=#1565c0;labelBackgroundColor=#fafafa;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" target="planning" value="pose">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="510" />
+              <mxPoint x="830" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_loc_control" edge="1" parent="1" source="loc" style="endArrow=classic;html=1;rounded=0;strokeColor=#1565c0;strokeWidth=1.5;dashed=1;fontSize=11;fontColor=#1565c0;labelBackgroundColor=#fafafa;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" target="control" value="pose">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="510" />
+              <mxPoint x="1060" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
